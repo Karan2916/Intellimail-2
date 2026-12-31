@@ -1,7 +1,11 @@
 
 import { type Email } from '../types';
 
-const API_BASE_URL = 'https://intellimail-server.onrender.com/api'; // Using a relative path for proxying
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV
+    ? '/api'
+    : 'https://intellimail-server.onrender.com/api');
 
 // Helper to handle API responses and errors
 const handleApiResponse = async (response: Response) => {

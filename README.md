@@ -1,58 +1,57 @@
-# IntelliMail - Smart Mail Agent
+# IntelliMail
 
-A smart email assistant powered by the Gemini API that can summarize your emails, letting you catch up with your inbox in minutes.
+IntelliMail is an email assistant with Gemini-powered email drafting,
+summarization, image summarization, and semantic search. The React client uses
+Google sign-in and the Gmail API; an Express server provides the Gemini-backed
+API.
 
-**[Live Demo](https://intellimail-0bpw.onrender.com)**
+## Requirements
 
-![IntelliMail Screenshot](https://github.com/user-attachments/assets/6bc16ec8-8a46-4cf8-9e16-32fafccdf64b)
+- Node.js 18 or later
+- A Gemini API key
+- A Google OAuth client ID configured for the local web application
 
-## Prerequisites
+## Run locally
 
-- [Node.js](https://nodejs.org/) (v18 or later recommended)
-
-## Local Development Setup
-
-Follow these steps to get the application running on your local machine.
-
-### 1. Install Dependencies
-
-First, install the necessary dependencies for both the client and server workspaces. Run this command from the root directory:
+Install the client and server workspace dependencies from the repository root:
 
 ```bash
 npm install
+```
 
-2. Configure Environment Variables
-The application requires API keys to function correctly.
+Create `server/.env` and add the Gemini key:
 
-a. Gemini API Key (Backend)
-The server uses the Gemini API to power its AI features.
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
 
-Visit Google AI Studio to create a new API key.
+Create `client/.env.local` and add the Google OAuth client ID:
 
-In the server/ directory, create a new file named .env.
+```env
+VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
+```
 
-Add your API key to the .env file:
+Keep both files out of version control. The server loads `server/.env` at
+startup. The Vite client proxies `/api` requests to the local server on port
+`10000` during development.
 
-GEMINI_API_KEY='YOUR_API_KEY_HERE'
-b. Google Client ID (Frontend)
-The client application uses Google Sign-In for authentication.
+Start both workspaces from the repository root:
 
-Go to the Google API Console.
-
-Create a new OAuth 2.0 Client ID for a Web application.
-
-In the client/ directory, create a new file named .env.local.
-
-Add your Client ID to the .env.local file. The VITE_ prefix is required by Vite.
-
-VITE_GOOGLE_CLIENT_ID='YOUR_GOOGLE_CLIENT_ID_HERE'
-3. Run the Application
-Once the configuration is complete, you can start the development server. This command will run both the frontend and backend concurrently.
-
-Bash
-
+```bash
 npm run dev
-After running the command, the application should be accessible in your web browser. You may need to restart the server after adding the .env file for the changes to take effect.
+```
 
+Open the Vite URL printed in the terminal (normally
+`http://localhost:5173`). The server listens on port `10000` by default.
 
-After you paste this corrected version, the fonts and formatting will look consistent and professional on your
+To use a different API endpoint, set `VITE_API_BASE_URL` in the client
+environment to a URL ending in `/api`. Production builds otherwise use the
+configured hosted API endpoint.
+
+## Available server routes
+
+- `GET /api/health`
+- `POST /api/generate`
+- `POST /api/summarize-text`
+- `POST /api/summarize-image`
+- `POST /api/search`
